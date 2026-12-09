@@ -3,25 +3,19 @@ import { useEffect, useState } from 'react';
 import { Header } from '../components/Header';
 import './HomePage.css';
 
-export function HomePage() {
+export function HomePage({ cart, error, loading }) {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [products, setProducts] = useState([]);
-  const [cart, setCart] = useState([]);
 
   useEffect(() => {
     try {
       setError(null);
       setLoading(true);
-      axios.get('http://localhost:3000/api/products')
+      axios.get('/api/products')
       .then((response) => {
         setProducts(response.data);
       });
-
-      axios.get('http://localhost:3000/api/cart-items')
-      .then((response) => {
-        setCart(response.data);
-      })
 
     } catch (error) {
       setError(error);
