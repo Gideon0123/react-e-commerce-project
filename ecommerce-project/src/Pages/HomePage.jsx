@@ -1,23 +1,47 @@
 import axios from 'axios';
+import { useEffect, useState } from 'react';
 import { Header } from '../components/Header';
-import { products } from '../../starting-code/data/products';
 import './HomePage.css';
 
 export function HomePage() {
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [products, setProducts] = useState([]);
+  const [cart, setCart] = useState([]);
 
-  axios.get('http://localhost:3000/api/products')
-    .then((response) => {
-      return response.data;
-    });
+  useEffect(() => {
+    try {
+      setError(null);
+      setLoading(true);
+      axios.get('http://localhost:3000/api/products')
+      .then((response) => {
+        setProducts(response.data);
+      });
+
+      axios.get('http://localhost:3000/api/cart-items')
+      .then((response) => {
+        setCart(response.data);
+      })
+
+    } catch (error) {
+      setError(error);
+      console.error('Error fetching products:', error);
+    } finally {
+      setLoading(false);
+      console.log('Request completed');
+    }
+  }, []);
 
   return (
     <>
       <title>E commerce Project </title>
 
-      <Header />
+      <Header cart={cart} />
 
       <div className="home-page">
         <div className="products-grid">
+          {loading && <div className="loading">Loading...</div>}
+          {error && <div className="error">Error: {error.message}</div>}
           {products.map((product) => {
             return (
               <div key={product.id} className="product-container">
