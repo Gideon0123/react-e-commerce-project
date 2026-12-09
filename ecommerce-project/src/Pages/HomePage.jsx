@@ -1,11 +1,12 @@
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { Header } from '../components/Header';
+import { formatMoney } from '../utils/money';
 import './HomePage.css';
 
-export function HomePage({ cart, error, loading }) {
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(false);
+export function HomePage({ cart, error, loading, setLoading, setError }) {
+  // const [error, setError] = useState(null);
+  // const [loading, setLoading] = useState(false);
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
@@ -57,7 +58,7 @@ export function HomePage({ cart, error, loading }) {
                 </div>
 
                 <div className="product-price">
-                  ${(product.priceCents / 100).toFixed(2)}
+                  {formatMoney(product.priceCents)}
                 </div>
 
                 <div className="product-quantity-container">

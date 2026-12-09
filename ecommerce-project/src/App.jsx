@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { Route, Routes } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { HomePage } from './Pages/HomePage'
@@ -13,25 +14,25 @@ function App() {
 
   useEffect(() => {
     try {
-      setError(null);
       setLoading(true);
-      axios.get('/api/cart-items')
+      axios.get('/api/cart-items?expand=product')
       .then((response) => {
         setCart(response.data);
       });
     } catch (error) {
-      setError(error);
       console.error('Error fetching cart items:', error);
+      setError(error);
     } finally {
       setLoading(false);
+      console.log('Request completed');
     }
   }, []);
 
   return (
     <>
       <Routes>
-        <Route index element={<HomePage cart={cart} error={error} loading={loading} />} />
-        <Route path="/checkout" element={<CheckoutPage cart={cart} />} />
+        <Route index element={<HomePage cart={cart} error={error} loading={loading} setLoading={setLoading} setError={setError} />} />
+        <Route path="/checkout" element={<CheckoutPage cart={cart} error={error} loading={loading} setLoading={setLoading} setError={setError} />} />
         <Route path="/orders" element={<OrdersPage />} />
         <Route path="/tracking" element={<TrackingPage />} />
       </Routes>
